@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon catalog — وين مشى المرتب؟</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    body { padding: 24px 16px 48px; }
+    main { max-width: 1100px; margin: 0 auto; display: grid; gap: 20px; }
+    header p { color: var(--text-muted); }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    h2 { font-size: 1rem; margin-bottom: 12px; text-transform: capitalize; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .tile { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .sizes { display: flex; align-items: flex-end; gap: 12px; color: var(--text); }
+    .grid-on .sizes svg { background-image: linear-gradient(var(--primary-soft) 1px, transparent 1px), linear-gradient(90deg, var(--primary-soft) 1px, transparent 1px); background-size: calc(100% / 24) calc(100% / 24); outline: 1px dashed var(--border); }
+    code { font-size: .78rem; direction: ltr; display: block; text-align: left; color: var(--primary); }
+    .ar { font-size: .82rem; color: var(--text-muted); }
+    .mirror { font-size: .7rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="card">
+      <h1>نظام الأيقونات</h1>
+      <p data-meta></p>
+      <div class="bar" style="margin-top:12px">
+        <button type="button" class="btn btn-soft btn-sm" data-toggle-grid>إظهار شبكة 24×24</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-toggle-theme>تبديل الوضع الداكن</button>
+      </div>
+    </header>
+    <div data-catalog></div>
+  </main>
+  <script type="module">
+    import { ICONS, SIZES, CATEGORIES, ICON_SYSTEM_VERSION, icon } from '../js/icons.js';
+    document.querySelector('[data-meta]').textContent =
+      `الإصدار ${ICON_SYSTEM_VERSION} · ${Object.keys(ICONS).length} أيقونة · المقاسات: ${Object.entries(SIZES).map(([k, [px]]) => `${k} ${px}px`).join(' · ')}`;
+    document.querySelector('[data-catalog]').innerHTML = CATEGORIES.map((cat) => {
+      const names = Object.keys(ICONS).filter((n) => n.startsWith(cat + '-'));
+      if (!names.length) return '';
+      return `<section class="card"><h2>${cat} (${names.length})</h2><div class="grid">${names.map((n) => `
+        <div class="tile">
+          <div class="sizes">${Object.keys(SIZES).map((s) => icon(n, { size: s })).join('')}</div>
+          <code>${n}</code>
+          <span class="ar">${ICONS[n].ar}${ICONS[n].rtl ? ' · <span class="pill mirror">RTL mirror</span>' : ''}</span>
+        </div>`).join('')}</div></section>`;
+    }).join('');
+    document.querySelector('[data-toggle-grid]').addEventListener('click', () => document.body.classList.toggle('grid-on'));
+    document.querySelector('[data-toggle-theme]').addEventListener('click', () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

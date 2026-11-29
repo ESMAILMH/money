@@ -1,12 +1,12 @@
 {
   "name": "wayn-msha-alratib",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "وين مشى المرتب؟ — Offline-first Arabic personal finance PWA for Libya (no backend, no dependencies).",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs 8080",
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/icons.test.mjs",
     "test:e2e": "node tests/e2e.mjs"
   },
   "license": "MIT"

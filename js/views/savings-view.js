@@ -33,7 +33,7 @@ function openGoalForm(goal = null) {
         <span class="field-error" data-error-for="deadline"></span>
       </label>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">${icon('check', { size: 18 })}<span>${esc(t('common.save'))}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('action-confirm', { size: 's' })}<span>${esc(t('common.save'))}</span></button>
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
     </form>`;
@@ -85,7 +85,7 @@ function openContributionForm(goal) {
         <span><strong>${esc(t('savings.asExpense'))}</strong><br><span class="muted small">${esc(t('savings.asExpenseHint'))}</span></span>
       </label>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">${icon('plus', { size: 18 })}<span>${esc(t('savings.addContribution'))}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('action-add', { size: 's' })}<span>${esc(t('savings.addContribution'))}</span></button>
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
     </form>`;
@@ -117,7 +117,7 @@ function openHistory(goal) {
       <li class="contrib-row" data-id="${esc(c.id)}">
         <div class="tx-main"><span class="tx-title">${esc(fmt.money(c.amountMinor))}</span>
           <span class="tx-meta">${esc(fmt.date(c.date))}${c.note ? ' · ' + esc(c.note) : ''}${c.transactionId ? ' · ' + esc(t('savings.recordedAsExpense')) : ''}</span></div>
-        <button type="button" class="icon-btn" data-remove aria-label="${esc(t('common.delete'))}">${icon('trash', { size: 18 })}</button>
+        <button type="button" class="icon-btn" data-remove aria-label="${esc(t('common.delete'))}">${icon('action-delete', { size: 's' })}</button>
       </li>`).join('')}</ul>` : `<p class="muted center">${esc(t('savings.noContributions'))}</p>`;
   const m = openModal({ title: t('savings.history', { name: goal.name }), content: markup, size: 'sm' });
   on(m.body, 'click', '[data-remove]', async (e, el) => {
@@ -150,7 +150,7 @@ export async function render(container) {
           <p class="page-sub">${esc(t('savings.sub'))}</p>
         </div>
         <div class="head-actions">
-          <button type="button" class="btn btn-primary" data-action="new-goal">${icon('plus', { size: 18 })}<span>${esc(t('savings.newGoal'))}</span></button>
+          <button type="button" class="btn btn-primary" data-action="new-goal">${icon('action-add', { size: 's' })}<span>${esc(t('savings.newGoal'))}</span></button>
         </div>
       </div>
       ${goals.length ? `
@@ -167,8 +167,8 @@ export async function render(container) {
               <div class="goal-head">
                 <span class="goal-icon" aria-hidden="true">${esc(g.icon)}</span>
                 <div class="goal-name"><h2>${esc(g.name)}</h2>
-                  ${g.deadline ? `<span class="muted small">${icon('calendar', { size: 14 })} ${esc(t('savings.until', { date: fmt.date(g.deadline) }))}</span>` : ''}</div>
-                ${p.completed ? `<span class="pill pill-income">${icon('check', { size: 14 })}${esc(t('savings.completed'))}</span>` : `<span class="pill">${esc(fmt.percent(p.percent))}</span>`}
+                  ${g.deadline ? `<span class="muted small">${icon('content-calendar', { size: 'xs' })} ${esc(t('savings.until', { date: fmt.date(g.deadline) }))}</span>` : ''}</div>
+                ${p.completed ? `<span class="pill pill-income">${icon('status-success', { size: 'xs' })}${esc(t('savings.completed'))}</span>` : `<span class="pill">${esc(fmt.percent(p.percent))}</span>`}
               </div>
               ${progressBar(p.percent, p.completed ? 'ok' : 'neutral', g.name)}
               <dl class="goal-stats">
@@ -177,10 +177,10 @@ export async function render(container) {
                 <div><dt>${esc(t('savings.remaining'))}</dt><dd>${esc(fmt.money(p.remaining))}</dd></div>
               </dl>
               <div class="row-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-action="contribute">${icon('plus', { size: 16 })}<span>${esc(t('savings.contribute'))}</span></button>
-                <button type="button" class="btn btn-ghost btn-sm" data-action="history">${icon('list', { size: 16 })}<span>${esc(t('savings.historyBtn'))}</span></button>
-                <button type="button" class="icon-btn" data-action="edit-goal" aria-label="${esc(t('common.edit'))}">${icon('edit', { size: 18 })}</button>
-                <button type="button" class="icon-btn" data-action="delete-goal" aria-label="${esc(t('common.delete'))}">${icon('trash', { size: 18 })}</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="contribute">${icon('action-add', { size: 'xs' })}<span>${esc(t('savings.contribute'))}</span></button>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="history">${icon('navigation-transactions', { size: 'xs' })}<span>${esc(t('savings.historyBtn'))}</span></button>
+                <button type="button" class="icon-btn" data-action="edit-goal" aria-label="${esc(t('common.edit'))}">${icon('action-edit', { size: 's' })}</button>
+                <button type="button" class="icon-btn" data-action="delete-goal" aria-label="${esc(t('common.delete'))}">${icon('action-delete', { size: 's' })}</button>
               </div>
             </article>`;
           }).join('')}

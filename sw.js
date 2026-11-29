@@ -11,7 +11,7 @@
  * No financial data ever passes through here: records live in IndexedDB only.
  */
 const CACHE_PREFIX = 'wayn-msha-';
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.1.0';
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -28,6 +28,7 @@ const APP_SHELL = [
   './js/state.js',
   './js/i18n.js',
   './js/ui.js',
+  './js/icons.js',
   './js/charts.js',
   './js/utilities.js',
   './js/database.js',

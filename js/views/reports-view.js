@@ -16,7 +16,7 @@ function changeBadge(change, invert = false) {
   const up = change > 0;
   const good = invert ? !up : up;
   const cls = change === 0 ? '' : good ? 'good' : 'bad';
-  return `<span class="change ${cls}">${icon(up ? 'arrowUp' : 'arrowDown', { size: 14 })}${esc(fmt.percent(Math.abs(change)))} <span class="muted">${esc(t('rep.vsPrev'))}</span></span>`;
+  return `<span class="change ${cls}">${icon(up ? 'content-income' : 'content-expense', { size: 'xs' })}${esc(fmt.percent(Math.abs(change)))} <span class="muted">${esc(t('rep.vsPrev'))}</span></span>`;
 }
 
 export async function render(container) {
@@ -31,7 +31,7 @@ export async function render(container) {
         <p class="page-sub">${esc(fmt.month(state.month))}</p>
       </div>
       <div class="head-actions">
-        <button type="button" class="btn btn-soft" data-action="csv" ${r.count ? '' : 'disabled'}>${icon('download', { size: 18 })}<span>${esc(t('rep.exportCsv'))}</span></button>
+        <button type="button" class="btn btn-soft" data-action="csv" ${r.count ? '' : 'disabled'}>${icon('file-export', { size: 's' })}<span>${esc(t('rep.exportCsv'))}</span></button>
       </div>
     </div>`;
 
@@ -60,11 +60,11 @@ export async function render(container) {
           <span class="muted small">${esc(t('rep.avgMonthly', { amount: fmt.money(r.avgMonthlyExpense) }))}</span></article>
       </div>
 
-      ${!chartsAvailable() ? `<div class="alert alert-warn">${icon('alert', { size: 18 })}<span>${esc(t('rep.chartsUnavailable'))}</span></div>` : ''}
+      ${!chartsAvailable() ? `<div class="alert alert-warn">${icon('status-warning', { size: 's' })}<span>${esc(t('rep.chartsUnavailable'))}</span></div>` : ''}
 
       <div class="grid-2">
         <article class="card">
-          <h2 class="card-title">${icon('chart', { size: 18 })}${esc(t('rep.byCategory'))}</h2>
+          <h2 class="card-title">${icon('navigation-reports', { size: 's' })}${esc(t('rep.byCategory'))}</h2>
           ${r.categories.length ? `
             <div class="chart-box chart-doughnut"><canvas id="rep-cat" role="img" aria-label="${esc(t('rep.byCategory'))}"></canvas>
               <div class="doughnut-center"><span class="muted">${esc(t('rep.expenses'))}</span><strong>${esc(fmt.money(r.expense))}</strong></div></div>
@@ -82,7 +82,7 @@ export async function render(container) {
         </article>
 
         <article class="card">
-          <h2 class="card-title">${icon('calendar', { size: 18 })}${esc(t('rep.trend'))}</h2>
+          <h2 class="card-title">${icon('content-calendar', { size: 's' })}${esc(t('rep.trend'))}</h2>
           ${r.expenseCount ? `<div class="chart-box chart-tall"><canvas id="rep-trend" role="img" aria-label="${esc(t('rep.trend'))}"></canvas></div>` : `<p class="muted center">${esc(t('dash.noExpenses'))}</p>`}
           ${r.incomeCategories.length ? `
             <h3 class="sub-title">${esc(t('rep.incomeSources'))}</h3>
@@ -94,7 +94,7 @@ export async function render(container) {
       </div>
 
       <article class="card">
-        <h2 class="card-title">${icon('chart', { size: 18 })}${esc(t('rep.comparison'))}</h2>
+        <h2 class="card-title">${icon('navigation-reports', { size: 's' })}${esc(t('rep.comparison'))}</h2>
         <div class="chart-box chart-tall"><canvas id="rep-months" role="img" aria-label="${esc(t('rep.comparison'))}"></canvas></div>
         <div class="table-wrap">
           <table class="table">

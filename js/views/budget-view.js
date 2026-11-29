@@ -41,7 +41,7 @@ function openBudgetForm({ mode, categoryId = null, current = null, usedCategoryI
         <span class="field-error" data-error-for="amount"></span>
       </label>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">${icon('check', { size: 18 })}<span>${esc(t('common.save'))}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('action-confirm', { size: 's' })}<span>${esc(t('common.save'))}</span></button>
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
     </form>`;
@@ -94,15 +94,15 @@ export async function render(container) {
         <div><span class="muted">${esc(t('dash.budgetRemaining'))}</span><strong class="${general.remaining < 0 ? 'amount-expense' : 'amount-income'}">${esc(fmt.money(general.remaining))}</strong></div>
         <div><span class="muted">${esc(t('budget.status'))}</span><strong class="lvl-${general.level}">${esc(levelText(general.level))}</strong></div>
       </div>
-      ${catBudgetSum > general.budget ? `<div class="alert alert-info">${icon('info', { size: 18 })}<span>${esc(t('budget.catSumExceeds', { sum: fmt.money(catBudgetSum) }))}</span></div>` : ''}
+      ${catBudgetSum > general.budget ? `<div class="alert alert-info">${icon('status-info', { size: 's' })}<span>${esc(t('budget.catSumExceeds', { sum: fmt.money(catBudgetSum) }))}</span></div>` : ''}
       <div class="row-actions">
-        <button type="button" class="btn btn-soft btn-sm" data-action="edit-general">${icon('edit', { size: 16 })}<span>${esc(t('common.edit'))}</span></button>
-        <button type="button" class="btn btn-ghost btn-sm" data-action="delete-general">${icon('trash', { size: 16 })}<span>${esc(t('common.delete'))}</span></button>
+        <button type="button" class="btn btn-soft btn-sm" data-action="edit-general">${icon('action-edit', { size: 'xs' })}<span>${esc(t('common.edit'))}</span></button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="delete-general">${icon('action-delete', { size: 'xs' })}<span>${esc(t('common.delete'))}</span></button>
       </div>
     </div>` : `
     <div class="empty-inline">
       <p class="muted">${esc(t('budget.noGeneral'))}</p>
-      <button type="button" class="btn btn-primary" data-action="set-general">${icon('plus', { size: 18 })}<span>${esc(t('budget.setGeneral'))}</span></button>
+      <button type="button" class="btn btn-primary" data-action="set-general">${icon('action-add', { size: 's' })}<span>${esc(t('budget.setGeneral'))}</span></button>
     </div>`;
 
   const catRows = summary.categories.map((c) => {
@@ -121,8 +121,8 @@ export async function render(container) {
         <div class="budget-item-foot">
           <span class="muted">${esc(c.remaining >= 0 ? t('budget.remainingX', { amount: fmt.money(c.remaining) }) : t('budget.overX', { amount: fmt.money(-c.remaining) }))}</span>
           <span class="row-actions">
-            <button type="button" class="icon-btn" data-action="edit-cat" aria-label="${esc(t('common.edit'))}">${icon('edit', { size: 18 })}</button>
-            <button type="button" class="icon-btn" data-action="delete-cat" aria-label="${esc(t('common.delete'))}">${icon('trash', { size: 18 })}</button>
+            <button type="button" class="icon-btn" data-action="edit-cat" aria-label="${esc(t('common.edit'))}">${icon('action-edit', { size: 's' })}</button>
+            <button type="button" class="icon-btn" data-action="delete-cat" aria-label="${esc(t('common.delete'))}">${icon('action-delete', { size: 's' })}</button>
           </span>
         </div>
       </li>`;
@@ -136,19 +136,19 @@ export async function render(container) {
           <p class="page-sub">${esc(t('budget.sub', { month: fmt.month(state.month), warn: WARN_PERCENT }))}</p>
         </div>
         <div class="head-actions">
-          ${prevBudgets.length ? `<button type="button" class="btn btn-soft" data-action="copy-prev">${icon('copy', { size: 18 })}<span>${esc(t('budget.copyPrev'))}</span></button>` : ''}
+          ${prevBudgets.length ? `<button type="button" class="btn btn-soft" data-action="copy-prev">${icon('action-copy', { size: 's' })}<span>${esc(t('budget.copyPrev'))}</span></button>` : ''}
         </div>
       </div>
 
       <article class="card">
-        <h2 class="card-title">${icon('wallet', { size: 18 })}${esc(t('budget.general'))}</h2>
+        <h2 class="card-title">${icon('navigation-budget', { size: 's' })}${esc(t('budget.general'))}</h2>
         ${generalCard}
       </article>
 
       <article class="card">
         <div class="card-head">
-          <h2 class="card-title">${icon('tag', { size: 18 })}${esc(t('budget.byCategory'))}</h2>
-          ${used.size < expenseCatCount ? `<button type="button" class="btn btn-primary btn-sm" data-action="add-cat">${icon('plus', { size: 16 })}<span>${esc(t('budget.addCategory'))}</span></button>` : ''}
+          <h2 class="card-title">${icon('content-category', { size: 's' })}${esc(t('budget.byCategory'))}</h2>
+          ${used.size < expenseCatCount ? `<button type="button" class="btn btn-primary btn-sm" data-action="add-cat">${icon('action-add', { size: 'xs' })}<span>${esc(t('budget.addCategory'))}</span></button>` : ''}
         </div>
         ${catRows ? `<ul class="budget-list">${catRows}</ul>` : emptyState({ title: t('budget.noCatTitle'), text: t('budget.noCatText') })}
       </article>

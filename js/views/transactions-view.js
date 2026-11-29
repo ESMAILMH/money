@@ -35,13 +35,13 @@ export async function render(container) {
           <p class="page-sub" data-sub></p>
         </div>
         <div class="head-actions">
-          <button type="button" class="btn btn-primary" data-action="add">${icon('plus', { size: 18 })}<span>${esc(t('tx.add'))}</span></button>
+          <button type="button" class="btn btn-primary" data-action="add">${icon('action-add', { size: 's' })}<span>${esc(t('tx.add'))}</span></button>
         </div>
       </div>
 
       <div class="card filters" role="search">
         <label class="search-box">
-          ${icon('search', { size: 18 })}
+          ${icon('action-search', { size: 's' })}
           <span class="sr-only">${esc(t('tx.search'))}</span>
           <input type="search" class="input" name="search" placeholder="${esc(t('tx.searchPlaceholder'))}" value="${esc(filters.search)}" autocomplete="off">
         </label>
@@ -77,7 +77,7 @@ export async function render(container) {
         </div>
         <div class="filter-foot">
           <div class="filter-totals" data-totals aria-live="polite"></div>
-          <button type="button" class="btn btn-ghost btn-sm" data-action="reset">${icon('refresh', { size: 16 })}<span>${esc(t('tx.resetFilters'))}</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="reset">${icon('action-reset', { size: 'xs' })}<span>${esc(t('tx.resetFilters'))}</span></button>
         </div>
       </div>
 

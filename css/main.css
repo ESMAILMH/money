@@ -128,7 +128,14 @@ button { font: inherit; color: inherit; }
 .small { font-size: .82rem; }
 .center { text-align: center; }
 .pre { white-space: pre-wrap; }
-.icon { flex-shrink: 0; }
+.icon { flex-shrink: 0; overflow: visible; }
+
+/* Touch devices: every interactive control ≥ 44×44px (icon-system a11y rule). */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .tab { min-height: 44px; }
+  .link, .alert-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
 
 .skip-link { position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100; background: var(--primary); color: var(--primary-contrast); padding: 8px 14px; border-radius: var(--radius-sm); text-decoration: none; }
 .skip-link:focus { top: 12px; }
@@ -261,7 +268,7 @@ button { font: inherit; color: inherit; }
 
 .icon-btn {
   display: inline-grid; place-items: center;
-  width: 40px; height: 40px; border-radius: 12px; border: 0;
+  width: 44px; height: 44px; border-radius: 12px; border: 0;
   background: transparent; color: var(--text-muted); cursor: pointer;
   transition: background .15s, color .15s;
 }

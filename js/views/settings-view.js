@@ -43,7 +43,7 @@ function openCategoryForm(cat = null, type = 'expense') {
         <div class="color-grid">${COLOR_CHOICES.map((col) => `<label class="color-option"><input type="radio" name="color" value="${col}" ${c.color === col ? 'checked' : ''}><span style="background:${col}" aria-label="${col}"></span></label>`).join('')}</div>
       </fieldset>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary">${icon('check', { size: 18 })}<span>${esc(t('common.save'))}</span></button>
+        <button type="submit" class="btn btn-primary">${icon('action-confirm', { size: 's' })}<span>${esc(t('common.save'))}</span></button>
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
     </form>`;
@@ -83,12 +83,12 @@ async function startDeleteCategory(cat) {
   const others = state.categories.filter((c) => c.type === cat.type && c.id !== cat.id);
   const markup = `
     <form novalidate>
-      <div class="alert alert-warn">${icon('alert', { size: 18 })}<span>${esc(t('cat.inUse', { name: categoryName(cat), count: fmt.number(used, 0) }))}</span></div>
+      <div class="alert alert-warn">${icon('status-warning', { size: 's' })}<span>${esc(t('cat.inUse', { name: categoryName(cat), count: fmt.number(used, 0) }))}</span></div>
       <label class="field"><span class="label">${esc(t('cat.moveTo'))}</span>
         <select class="input" name="target">${others.map((o) => `<option value="${esc(o.id)}" ${PROTECTED_IDS.has(o.id) ? 'selected' : ''}>${esc(o.icon)} ${esc(categoryName(o))}</option>`).join('')}</select>
       </label>
       <div class="modal-actions">
-        <button type="submit" class="btn btn-danger">${icon('trash', { size: 18 })}<span>${esc(t('cat.moveAndDelete'))}</span></button>
+        <button type="submit" class="btn btn-danger">${icon('action-delete', { size: 's' })}<span>${esc(t('cat.moveAndDelete'))}</span></button>
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
     </form>`;
@@ -121,7 +121,7 @@ async function importFlow(file, input) {
     openModal({
       title: t('backup.invalidTitle'),
       size: 'sm',
-      content: `<div class="alert alert-over">${icon('alert', { size: 18 })}<span>${esc(t(err.code || 'backup.errJson'))}</span></div>
+      content: `<div class="alert alert-over">${icon('status-warning', { size: 's' })}<span>${esc(t(err.code || 'backup.errJson'))}</span></div>
         ${details ? `<ul class="confirm-details">${details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
         <p class="muted small">${esc(t('backup.nothingChanged'))}</p>`,
     });
@@ -174,7 +174,7 @@ export async function render(container) {
 
       <div class="settings-grid">
         <article class="card">
-          <h2 class="card-title">${icon('sun', { size: 18 })}${esc(t('set.appearance'))}</h2>
+          <h2 class="card-title">${icon('content-appearance', { size: 's' })}${esc(t('set.appearance'))}</h2>
           <div class="field"><span class="label" id="theme-l">${esc(t('set.theme'))}</span>
             <div class="segmented segmented-3" role="radiogroup" aria-labelledby="theme-l">
               ${['system', 'light', 'dark'].map((v) => `<label class="seg"><input type="radio" name="theme" value="${v}" ${p.theme === v ? 'checked' : ''}><span>${esc(t('set.theme.' + v))}</span></label>`).join('')}
@@ -196,7 +196,7 @@ export async function render(container) {
         </article>
 
         <article class="card">
-          <h2 class="card-title">${icon('wallet', { size: 18 })}${esc(t('set.currency'))}</h2>
+          <h2 class="card-title">${icon('navigation-budget', { size: 's' })}${esc(t('set.currency'))}</h2>
           <label class="field"><span class="label">${esc(t('set.currencyLabel'))}</span>
             <select class="input" name="currency">
               ${Object.values(CURRENCIES).map((c) => `<option value="${c.code}" ${state.currency === c.code ? 'selected' : ''}>${esc(c.nameAr)} (${esc(c.symbol)})</option>`).join('')}
@@ -208,8 +208,8 @@ export async function render(container) {
 
         <article class="card span-2">
           <div class="card-head">
-            <h2 class="card-title">${icon('tag', { size: 18 })}${esc(t('set.categories'))}</h2>
-            <button type="button" class="btn btn-primary btn-sm" data-action="add-cat">${icon('plus', { size: 16 })}<span>${esc(t('cat.add'))}</span></button>
+            <h2 class="card-title">${icon('content-category', { size: 's' })}${esc(t('set.categories'))}</h2>
+            <button type="button" class="btn btn-primary btn-sm" data-action="add-cat">${icon('action-add', { size: 'xs' })}<span>${esc(t('cat.add'))}</span></button>
           </div>
           <div class="tabs" role="tablist">
             <button type="button" role="tab" class="tab ${catTab === 'expense' ? 'is-active' : ''}" aria-selected="${catTab === 'expense'}" data-tab="expense">${esc(t('tx.expenses'))}</button>
@@ -220,43 +220,43 @@ export async function render(container) {
               <li data-cat="${esc(c.id)}">
                 <span class="cat-badge" style="--chip-color:${esc(c.color)}" aria-hidden="true">${esc(c.icon)}</span>
                 <span class="cat-name">${esc(categoryName(c))}${c.isDefault ? ` <span class="pill pill-sm">${esc(t('cat.default'))}</span>` : ''}</span>
-                <button type="button" class="icon-btn" data-action="edit-cat" aria-label="${esc(t('common.edit'))} ${esc(categoryName(c))}">${icon('edit', { size: 18 })}</button>
-                ${PROTECTED_IDS.has(c.id) ? `<span class="icon-btn is-placeholder" title="${esc(t('err.categoryProtected'))}">${icon('shield', { size: 18 })}</span>` : `<button type="button" class="icon-btn" data-action="delete-cat" aria-label="${esc(t('common.delete'))} ${esc(categoryName(c))}">${icon('trash', { size: 18 })}</button>`}
+                <button type="button" class="icon-btn" data-action="edit-cat" aria-label="${esc(t('common.edit'))} ${esc(categoryName(c))}">${icon('action-edit', { size: 's' })}</button>
+                ${PROTECTED_IDS.has(c.id) ? `<span class="icon-btn is-placeholder" title="${esc(t('err.categoryProtected'))}">${icon('status-secure', { size: 's', label: t('err.categoryProtected') })}</span>` : `<button type="button" class="icon-btn" data-action="delete-cat" aria-label="${esc(t('common.delete'))} ${esc(categoryName(c))}">${icon('action-delete', { size: 's' })}</button>`}
               </li>`).join('')}
           </ul>
         </article>
 
         <article class="card">
-          <h2 class="card-title">${icon('database', { size: 18 })}${esc(t('set.backup'))}</h2>
+          <h2 class="card-title">${icon('file-database', { size: 's' })}${esc(t('set.backup'))}</h2>
           <p class="muted small">${esc(lastBackupAt ? t('set.lastBackup', { date: fmt.date(lastBackupAt, 'datetime') }) : t('set.noBackup'))}</p>
           <div class="stack">
-            <button type="button" class="btn btn-primary" data-action="export-json">${icon('download', { size: 18 })}<span>${esc(t('set.exportJson'))}</span></button>
-            <label class="btn btn-soft file-btn">${icon('upload', { size: 18 })}<span>${esc(t('set.importJson'))}</span>
+            <button type="button" class="btn btn-primary" data-action="export-json">${icon('file-export', { size: 's' })}<span>${esc(t('set.exportJson'))}</span></button>
+            <label class="btn btn-soft file-btn">${icon('file-import', { size: 's' })}<span>${esc(t('set.importJson'))}</span>
               <input type="file" accept="application/json,.json" data-import class="sr-only"></label>
-            <button type="button" class="btn btn-ghost" data-action="export-csv" ${txCount ? '' : 'disabled'}>${icon('download', { size: 18 })}<span>${esc(t('set.exportCsv'))}</span></button>
+            <button type="button" class="btn btn-ghost" data-action="export-csv" ${txCount ? '' : 'disabled'}>${icon('file-export', { size: 's' })}<span>${esc(t('set.exportCsv'))}</span></button>
           </div>
           <p class="hint">${esc(t('set.backupHint'))}</p>
         </article>
 
         <article class="card">
-          <h2 class="card-title">${icon('shield', { size: 18 })}${esc(t('set.privacy'))}</h2>
+          <h2 class="card-title">${icon('status-secure', { size: 's' })}${esc(t('set.privacy'))}</h2>
           <ul class="check-list">
-            <li>${icon('check', { size: 16 })}${esc(t('set.privacy1'))}</li>
-            <li>${icon('check', { size: 16 })}${esc(t('set.privacy2'))}</li>
-            <li>${icon('check', { size: 16 })}${esc(t('set.privacy3'))}</li>
-            <li>${icon('alert', { size: 16, cls: 'warn-ic' })}${esc(t('set.privacy4'))}</li>
+            <li>${icon('status-success', { size: 'xs' })}${esc(t('set.privacy1'))}</li>
+            <li>${icon('status-success', { size: 'xs' })}${esc(t('set.privacy2'))}</li>
+            <li>${icon('status-success', { size: 'xs' })}${esc(t('set.privacy3'))}</li>
+            <li>${icon('status-warning', { size: 'xs', cls: 'warn-ic' })}${esc(t('set.privacy4'))}</li>
           </ul>
           <dl class="details-list compact">
             <div><dt>${esc(t('set.storageUsed'))}</dt><dd>${esc(formatBytes(info.usage))}${info.quota ? ` / ${esc(formatBytes(info.quota))}` : ''}</dd></div>
             <div><dt>${esc(t('set.persistent'))}</dt><dd>${esc(info.persisted === null ? t('set.unknown') : info.persisted ? t('set.yes') : t('set.no'))}</dd></div>
             <div><dt>${esc(t('set.offline'))}</dt><dd>${esc(swActive ? t('set.offlineReady') : t('set.offlineNotYet'))}</dd></div>
           </dl>
-          ${info.persisted === false ? `<button type="button" class="btn btn-soft btn-sm" data-action="persist">${icon('shield', { size: 16 })}<span>${esc(t('set.requestPersist'))}</span></button>` : ''}
-          ${state.installPrompt ? `<button type="button" class="btn btn-soft btn-sm" data-action="install">${icon('install', { size: 16 })}<span>${esc(t('set.install'))}</span></button>` : ''}
+          ${info.persisted === false ? `<button type="button" class="btn btn-soft btn-sm" data-action="persist">${icon('status-secure', { size: 'xs' })}<span>${esc(t('set.requestPersist'))}</span></button>` : ''}
+          ${state.installPrompt ? `<button type="button" class="btn btn-soft btn-sm" data-action="install">${icon('device-install', { size: 'xs' })}<span>${esc(t('set.install'))}</span></button>` : ''}
         </article>
 
         <article class="card">
-          <h2 class="card-title">${icon('info', { size: 18 })}${esc(t('set.about'))}</h2>
+          <h2 class="card-title">${icon('status-info', { size: 's' })}${esc(t('set.about'))}</h2>
           <dl class="details-list compact">
             <div><dt>${esc(t('set.appName'))}</dt><dd>${esc(t('app.name'))}</dd></div>
             <div><dt>${esc(t('set.version'))}</dt><dd dir="ltr">v${esc(APP_VERSION)}</dd></div>
@@ -268,9 +268,9 @@ export async function render(container) {
         </article>
 
         <article class="card danger-zone">
-          <h2 class="card-title">${icon('alert', { size: 18 })}${esc(t('set.danger'))}</h2>
+          <h2 class="card-title">${icon('status-warning', { size: 's' })}${esc(t('set.danger'))}</h2>
           <p class="muted small">${esc(t('set.clearHint'))}</p>
-          <button type="button" class="btn btn-danger" data-action="clear-all">${icon('trash', { size: 18 })}<span>${esc(t('set.clearAll'))}</span></button>
+          <button type="button" class="btn btn-danger" data-action="clear-all">${icon('action-delete', { size: 's' })}<span>${esc(t('set.clearAll'))}</span></button>
         </article>
       </div>
     </section>`;

@@ -18,12 +18,12 @@ import * as savingsView from './views/savings-view.js';
 import * as settingsView from './views/settings-view.js';
 
 const ROUTES = {
-  dashboard: { view: dashboardView, icon: 'home', label: 'nav.dashboard' },
-  transactions: { view: transactionsView, icon: 'list', label: 'nav.transactions', short: 'nav.short.transactions' },
-  budget: { view: budgetView, icon: 'wallet', label: 'nav.budget' },
-  reports: { view: reportsView, icon: 'chart', label: 'nav.reports' },
-  savings: { view: savingsView, icon: 'target', label: 'nav.savings', short: 'nav.short.savings' },
-  settings: { view: settingsView, icon: 'settings', label: 'nav.settings' },
+  dashboard: { view: dashboardView, icon: 'navigation-home', label: 'nav.dashboard' },
+  transactions: { view: transactionsView, icon: 'navigation-transactions', label: 'nav.transactions', short: 'nav.short.transactions' },
+  budget: { view: budgetView, icon: 'navigation-budget', label: 'nav.budget' },
+  reports: { view: reportsView, icon: 'navigation-reports', label: 'nav.reports' },
+  savings: { view: savingsView, icon: 'navigation-savings', label: 'nav.savings', short: 'nav.short.savings' },
+  settings: { view: settingsView, icon: 'navigation-settings', label: 'nav.settings' },
 };
 const MONTH_KEY = 'wayn-msha:month';
 
@@ -49,7 +49,7 @@ function applyPrefs() {
 function navItems(variant) {
   return Object.entries(ROUTES).map(([key, r]) => `
     <a href="#/${key}" class="nav-link" data-route="${key}" ${state.route === key ? 'aria-current="page"' : ''}>
-      ${icon(r.icon, { size: variant === 'bottom' ? 22 : 20 })}
+      ${icon(r.icon, { size: variant === 'bottom' ? 'm' : 's' })}
       <span>${esc(t(variant === 'bottom' && r.short ? r.short : r.label))}</span>
     </a>`).join('');
 }
@@ -64,7 +64,7 @@ function renderShell() {
         <div><strong>${esc(t('app.name'))}</strong><span>${esc(t('app.tagline'))}</span></div>
       </div>
       <nav class="side-nav">${navItems('side')}</nav>
-      <button type="button" class="btn btn-primary btn-block side-add" data-quick-add>${icon('plus', { size: 18 })}<span>${esc(t('app.quickAdd'))}</span></button>
+      <button type="button" class="btn btn-primary btn-block side-add" data-quick-add>${icon('action-add', { size: 's' })}<span>${esc(t('app.quickAdd'))}</span></button>
     </aside>
     <div class="main-col">
       <header class="topbar">
@@ -73,17 +73,17 @@ function renderShell() {
           <strong>${esc(t('app.name'))}</strong>
         </div>
         <div class="month-switch" role="group" aria-label="${esc(t('month.select'))}">
-          <button type="button" class="icon-btn" data-month="-1" aria-label="${esc(t('month.prev'))}">${icon('chevronRight')}</button>
+          <button type="button" class="icon-btn" data-month="-1" aria-label="${esc(t('month.prev'))}">${icon('navigation-chevron-right')}</button>
           <span class="month-label" data-month-label aria-live="polite"></span>
-          <button type="button" class="icon-btn" data-month="1" aria-label="${esc(t('month.next'))}">${icon('chevronLeft')}</button>
+          <button type="button" class="icon-btn" data-month="1" aria-label="${esc(t('month.next'))}">${icon('navigation-chevron-left')}</button>
           <button type="button" class="btn btn-ghost btn-sm" data-month="0" hidden>${esc(t('month.current'))}</button>
         </div>
       </header>
-      <div class="offline-banner" data-offline hidden>${icon('info', { size: 16 })}<span>${esc(t('app.offline'))}</span></div>
+      <div class="offline-banner" data-offline hidden>${icon('status-info', { size: 'xs' })}<span>${esc(t('app.offline'))}</span></div>
       <main id="main" class="content" tabindex="-1"></main>
     </div>
     <nav class="bottom-nav" aria-label="${esc(t('app.mainNav'))}">${navItems('bottom')}</nav>
-    <button type="button" class="fab" data-quick-add aria-label="${esc(t('app.quickAdd'))}" title="${esc(t('app.quickAdd'))} (N)">${icon('plus', { size: 26 })}</button>`;
+    <button type="button" class="fab" data-quick-add aria-label="${esc(t('app.quickAdd'))}" title="${esc(t('app.quickAdd'))} (N)">${icon('action-add', { size: 'm' })}</button>`;
 
   app.addEventListener('click', (e) => {
     const m = e.target.closest('[data-month]');
@@ -142,7 +142,7 @@ async function renderRoute({ focus = false } = {}) {
     await route.view.render(page);
   } catch (err) {
     console.error(err);
-    page.innerHTML = `<div class="card"><div class="alert alert-over">${icon('alert', { size: 18 })}<span>${esc(t('err.saveFailed'))}</span></div></div>`;
+    page.innerHTML = `<div class="card"><div class="alert alert-over">${icon('status-warning', { size: 's' })}<span>${esc(t('err.saveFailed'))}</span></div></div>`;
   }
   if (token !== renderToken) return; // a newer render started meanwhile
   main.replaceChildren(page);
@@ -225,7 +225,7 @@ function registerServiceWorker() {
 function showFatal(message) {
   document.getElementById('app').innerHTML = `
     <div class="fatal card">
-      ${icon('alert', { size: 32 })}
+      ${icon('status-warning', { size: 'l' })}
       <h1>${esc(t('app.name'))}</h1>
       <p>${esc(message)}</p>
       <button type="button" class="btn btn-primary" data-retry>${esc(t('app.retry'))}</button>

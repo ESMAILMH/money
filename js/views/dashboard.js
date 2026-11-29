@@ -49,11 +49,11 @@ export async function render(container) {
   const alerts = summary.alerts.map((a) => {
     const name = a.categoryId ? categoryName(state.categoryMap.get(a.categoryId)) : t('budget.general');
     const key = a.level === 'over' ? 'dash.alertOver' : 'dash.alertWarn';
-    return `<div class="alert alert-${a.level}" role="status">${icon('alert', { size: 18 })}<span>${esc(t(key, { name, percent: fmt.percent(a.percent) }))}</span></div>`;
+    return `<div class="alert alert-${a.level}" role="status">${icon('status-warning', { size: 's' })}<span>${esc(t(key, { name, percent: fmt.percent(a.percent) }))}</span></div>`;
   });
   const backupDays = lastBackupAt ? Math.floor((Date.now() - Date.parse(lastBackupAt)) / 86400000) : null;
   if (tot.count > 0 && (backupDays === null || backupDays > 30)) {
-    alerts.push(`<div class="alert alert-info">${icon('shield', { size: 18 })}<span>${esc(backupDays === null ? t('dash.backupNever') : t('dash.backupOld', { days: fmt.number(backupDays, 0) }))}</span><a href="#/settings" class="alert-link">${esc(t('dash.backupNow'))}</a></div>`);
+    alerts.push(`<div class="alert alert-info">${icon('status-secure', { size: 's' })}<span>${esc(backupDays === null ? t('dash.backupNever') : t('dash.backupOld', { days: fmt.number(backupDays, 0) }))}</span><a href="#/settings" class="alert-link">${esc(t('dash.backupNow'))}</a></div>`);
   }
 
   const budgetCard = totalBudget
@@ -64,7 +64,7 @@ export async function render(container) {
         <div><span class="muted">${esc(t('dash.budgetRemaining'))}</span><strong class="${totalBudget.remaining < 0 ? 'amount-expense' : ''}">${esc(fmt.money(totalBudget.remaining))}</strong></div>
       </div>
       ${progressBar(totalBudget.percent, totalBudget.level, t('dash.budgetUsed'))}`
-    : `<p class="muted">${esc(t('dash.noBudget'))}</p><a class="btn btn-soft btn-sm" href="#/budget">${icon('wallet', { size: 16 })}<span>${esc(t('dash.setBudget'))}</span></a>`;
+    : `<p class="muted">${esc(t('dash.noBudget'))}</p><a class="btn btn-soft btn-sm" href="#/budget">${icon('navigation-budget', { size: 'xs' })}<span>${esc(t('dash.setBudget'))}</span></a>`;
 
   const distItems = cats.map((c) => {
     const cat = state.categoryMap.get(c.categoryId);
@@ -79,8 +79,8 @@ export async function render(container) {
           <p class="page-sub">${esc(t('app.tagline'))}</p>
         </div>
         <div class="head-actions">
-          <button type="button" class="btn btn-expense" data-action="add-expense">${icon('minus', { size: 18 })}<span>${esc(t('dash.addExpense'))}</span></button>
-          <button type="button" class="btn btn-income" data-action="add-income">${icon('plus', { size: 18 })}<span>${esc(t('dash.addIncome'))}</span></button>
+          <button type="button" class="btn btn-expense" data-action="add-expense">${icon('action-subtract', { size: 's' })}<span>${esc(t('dash.addExpense'))}</span></button>
+          <button type="button" class="btn btn-income" data-action="add-income">${icon('action-add', { size: 's' })}<span>${esc(t('dash.addIncome'))}</span></button>
         </div>
       </div>
 
@@ -91,22 +91,22 @@ export async function render(container) {
           <span class="hero-label">${esc(t('dash.balance'))} · ${esc(fmt.month(state.month))}</span>
           <strong class="hero-value" data-testid="balance">${esc(fmt.money(tot.balance))}</strong>
           <div class="hero-split">
-            <span>${icon('arrowUp', { size: 16 })} ${esc(t('dash.income'))}: <b>${esc(fmt.money(tot.income))}</b></span>
-            <span>${icon('arrowDown', { size: 16 })} ${esc(t('dash.expenses'))}: <b>${esc(fmt.money(tot.expense))}</b></span>
+            <span>${icon('content-income', { size: 'xs' })} ${esc(t('dash.income'))}: <b>${esc(fmt.money(tot.income))}</b></span>
+            <span>${icon('content-expense', { size: 'xs' })} ${esc(t('dash.expenses'))}: <b>${esc(fmt.money(tot.expense))}</b></span>
           </div>
         </article>
         <article class="card stat-card">
-          <span class="stat-icon stat-icon-income">${icon('arrowUp')}</span>
+          <span class="stat-icon stat-icon-income">${icon('content-income')}</span>
           <span class="stat-label">${esc(t('dash.income'))}</span>
           <strong class="stat-value amount-income" data-testid="income">${esc(fmt.money(tot.income))}</strong>
         </article>
         <article class="card stat-card">
-          <span class="stat-icon stat-icon-expense">${icon('arrowDown')}</span>
+          <span class="stat-icon stat-icon-expense">${icon('content-expense')}</span>
           <span class="stat-label">${esc(t('dash.expenses'))}</span>
           <strong class="stat-value amount-expense" data-testid="expense">${esc(fmt.money(tot.expense))}</strong>
         </article>
         <article class="card budget-card">
-          <h2 class="card-title">${icon('wallet', { size: 18 })}${esc(t('dash.budgetTitle'))}</h2>
+          <h2 class="card-title">${icon('navigation-budget', { size: 's' })}${esc(t('dash.budgetTitle'))}</h2>
           ${budgetCard}
         </article>
       </div>
@@ -114,7 +114,7 @@ export async function render(container) {
       ${tot.count === 0 ? `<div class="card">${emptyState({ title: t('dash.emptyTitle'), text: t('dash.emptyText'), actionLabel: t('dash.addFirst'), action: 'add-expense' })}</div>` : `
       <div class="grid-2">
         <article class="card">
-          <h2 class="card-title">${icon('chart', { size: 18 })}${esc(t('dash.distribution'))}</h2>
+          <h2 class="card-title">${icon('navigation-reports', { size: 's' })}${esc(t('dash.distribution'))}</h2>
           ${distItems.length ? `
           <div class="dist">
             <div class="chart-box chart-doughnut"><canvas id="dash-dist" aria-label="${esc(t('dash.distribution'))}" role="img"></canvas>
@@ -127,7 +127,7 @@ export async function render(container) {
         </article>
         <article class="card">
           <div class="card-head">
-            <h2 class="card-title">${icon('list', { size: 18 })}${esc(t('dash.recent'))}</h2>
+            <h2 class="card-title">${icon('navigation-transactions', { size: 's' })}${esc(t('dash.recent'))}</h2>
             <a href="#/transactions" class="link">${esc(t('dash.viewAll'))}</a>
           </div>
           <ul class="tx-list" data-recent>${recent(list, 6).map(txRow).join('')}</ul>

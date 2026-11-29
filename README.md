@@ -69,7 +69,8 @@ wayn-msha-alratib/
 │   ├── app.js              Bootstrap, shell, hash router, PWA registration, shortcuts
 │   ├── state.js            Shared UI state, event bus, locale-aware formatters
 │   ├── i18n.js             Arabic dictionary, English scaffold, RTL/LTR switch
-│   ├── ui.js               Icons, accessible modal, confirm dialog, toasts, empty states
+│   ├── icons.js            Icon system: registry, size tokens, sprite (docs/icon-system.md)
+│   ├── ui.js               Accessible modal, confirm dialog, toasts, empty states
 │   ├── charts.js           Chart.js wrapper (RTL, theme colours, lifecycle)
 │   ├── utilities.js        Money engine, dates, digits, search normalisation (pure)
 │   ├── database.js         IndexedDB layer + versioned migrations (no business logic)
@@ -88,9 +89,13 @@ wayn-msha-alratib/
 │   ├── fonts/              Cairo (Arabic + Latin, 400/600/700) — SIL OFL
 │   ├── vendor/             chart.umd.min.js 4.4.7 — MIT
 │   └── images/
+├── docs/
+│   ├── icon-system.md      Icon system spec (grid, sizes, naming, a11y, contribution)
+│   └── icons.html          Visual icon catalog at every size
 ├── scripts/serve.mjs       Zero-dependency static server
 └── tests/
     ├── unit.test.mjs       Money/date/budget/report/backup unit tests (node:test)
+    ├── icons.test.mjs      Icon governance (no unused/unregistered icons, naming, sizes)
     └── e2e.mjs             Real-browser end-to-end tests (Playwright)
 ```
 
@@ -136,7 +141,7 @@ To add a new export format (PDF or Excel for Pro), register it in `EXPORTERS` (`
 ```bash
 npm test
 ```
-This runs 15 unit tests for the money engine, dates, budgets, reports, savings and backup validation.
+This runs 23 tests: 15 for the money engine, dates, budgets, reports, savings and backup validation, plus 8 icon-system governance tests.
 
 ```bash
 npm i -D playwright && npx playwright install chromium

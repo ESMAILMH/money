@@ -32,8 +32,8 @@ export function openTransactionForm({ tx = null, type = 'expense' } = {}) {
   const markup = `
     <form class="tx-form" novalidate>
       <div class="segmented" role="radiogroup" aria-label="${esc(t('tx.type'))}">
-        <label class="seg seg-expense"><input type="radio" name="type" value="expense" ${currentType === 'expense' ? 'checked' : ''}><span>${icon('arrowDown', { size: 16 })}${esc(t('tx.expense'))}</span></label>
-        <label class="seg seg-income"><input type="radio" name="type" value="income" ${currentType === 'income' ? 'checked' : ''}><span>${icon('arrowUp', { size: 16 })}${esc(t('tx.income'))}</span></label>
+        <label class="seg seg-expense"><input type="radio" name="type" value="expense" ${currentType === 'expense' ? 'checked' : ''}><span>${icon('content-expense', { size: 'xs' })}${esc(t('tx.expense'))}</span></label>
+        <label class="seg seg-income"><input type="radio" name="type" value="income" ${currentType === 'income' ? 'checked' : ''}><span>${icon('content-income', { size: 'xs' })}${esc(t('tx.income'))}</span></label>
       </div>
 
       <label class="field field-amount">
@@ -73,7 +73,7 @@ export function openTransactionForm({ tx = null, type = 'expense' } = {}) {
       </label>
 
       <div class="modal-actions">
-        <button type="submit" class="btn btn-primary" data-save>${icon('check', { size: 18 })}<span>${esc(isEdit ? t('common.saveChanges') : t('common.save'))}</span></button>
+        <button type="submit" class="btn btn-primary" data-save>${icon('action-confirm', { size: 's' })}<span>${esc(isEdit ? t('common.saveChanges') : t('common.save'))}</span></button>
         ${isEdit ? '' : `<button type="button" class="btn btn-soft" data-save-more>${esc(t('tx.saveAndAdd'))}</button>`}
         <button type="button" class="btn btn-ghost" data-cancel>${esc(t('common.cancel'))}</button>
       </div>
@@ -197,8 +197,8 @@ export function openTransactionDetails(tx) {
         ${tx.updatedAt !== tx.createdAt ? `<div><dt>${esc(t('tx.updatedAt'))}</dt><dd>${esc(fmt.date(tx.updatedAt, 'datetime'))}</dd></div>` : ''}
       </dl>
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" data-edit>${icon('edit', { size: 18 })}<span>${esc(t('common.edit'))}</span></button>
-        <button type="button" class="btn btn-danger-soft" data-delete>${icon('trash', { size: 18 })}<span>${esc(t('common.delete'))}</span></button>
+        <button type="button" class="btn btn-primary" data-edit>${icon('action-edit', { size: 's' })}<span>${esc(t('common.edit'))}</span></button>
+        <button type="button" class="btn btn-danger-soft" data-delete>${icon('action-delete', { size: 's' })}<span>${esc(t('common.delete'))}</span></button>
       </div>
     </div>`;
   const m = openModal({ title: t('tx.detailsTitle'), content: markup, size: 'sm' });
