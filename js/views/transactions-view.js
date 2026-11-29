@@ -121,7 +121,7 @@ export async function render(container) {
         const day = totals(items);
         return `
           <div class="card day-group">
-            <div class="day-head"><h3>${esc(fmt.date(date, 'dayHeader'))}</h3><span class="muted">${esc(fmt.money(day.balance, { signed: true }))}</span></div>
+            <div class="day-head"><h2>${esc(fmt.date(date, 'dayHeader'))}</h2><span class="muted">${esc(fmt.money(day.balance, { signed: true }))}</span></div>
             <ul class="tx-list">${items.map(txRow).join('')}</ul>
           </div>`;
       }).join('');

@@ -75,7 +75,7 @@ export async function render(container) {
                 ${r.categories.map((c) => {
                   const cat = state.categoryMap.get(c.categoryId);
                   return `<tr><td><span class="dot" style="background:${esc(cat?.color || '#64748b')}"></span> ${esc(cat?.icon || '')} ${esc(categoryName(cat))}</td><td>${esc(fmt.money(c.amountMinor))}</td>
-                    <td class="share-cell"><span>${esc(fmt.percent(c.percent))}</span>${progressBar(c.percent, 'neutral')}</td></tr>`;
+                    <td class="share-cell"><span>${esc(fmt.percent(c.percent))}</span>${progressBar(c.percent, 'neutral', categoryName(cat))}</td></tr>`;
                 }).join('')}
               </tbody>
             </table>` : `<p class="muted center">${esc(t('dash.noExpenses'))}</p>`}
@@ -96,7 +96,7 @@ export async function render(container) {
       <article class="card">
         <h2 class="card-title">${icon('navigation-reports', { size: 's' })}${esc(t('rep.comparison'))}</h2>
         <div class="chart-box chart-tall"><canvas id="rep-months" role="img" aria-label="${esc(t('rep.comparison'))}"></canvas></div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="${esc(t('rep.comparison'))}">
           <table class="table">
             <caption class="sr-only">${esc(t('rep.comparison'))}</caption>
             <thead><tr><th scope="col">${esc(t('rep.month'))}</th><th scope="col">${esc(t('rep.income'))}</th><th scope="col">${esc(t('rep.expenses'))}</th><th scope="col">${esc(t('rep.net'))}</th></tr></thead>

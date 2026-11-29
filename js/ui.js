@@ -91,10 +91,10 @@ export function openModal({ title, content = '', size = 'md', onClose = null, cl
   wrap.className = 'modal-backdrop';
   wrap.innerHTML = `
     <div class="modal modal-${size} ${className}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
-      <header class="modal-header">
+      <div class="modal-header">
         <h2 class="modal-title" id="${id}-title">${esc(title)}</h2>
         <button type="button" class="icon-btn" data-close aria-label="${esc(t('common.close'))}">${icon('action-close')}</button>
-      </header>
+      </div>
       <div class="modal-body"></div>
     </div>`;
   const body = wrap.querySelector('.modal-body');

@@ -52,7 +52,7 @@
 
 .day-group { padding-block: 12px; }
 .day-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 4px 6px; }
-.day-head h3 { font-size: .88rem; color: var(--text-muted); }
+.day-head h2 { font-size: .88rem; color: var(--text-muted); }
 .day-head .muted { font-size: .82rem; font-weight: 600; }
 
 /* ---------- Filters ---------- */
@@ -91,7 +91,7 @@
 .table th { text-align: start; color: var(--text-muted); font-weight: 600; font-size: .8rem; padding: 8px 6px; border-bottom: 1px solid var(--border); }
 .table td { padding: 9px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
 .table tr:last-child td { border-bottom: 0; }
-.table tr.is-current td { background: var(--primary-soft); }
+.table tr.is-current td { background: var(--surface-2); font-weight: 700; }
 .share-cell { display: flex; align-items: center; gap: 8px; min-width: 120px; }
 .share-cell > span { min-width: 46px; font-weight: 600; }
 .share-cell .progress { flex: 1; height: 6px; }

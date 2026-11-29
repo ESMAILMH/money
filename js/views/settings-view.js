@@ -215,7 +215,7 @@ export async function render(container) {
             <button type="button" role="tab" class="tab ${catTab === 'expense' ? 'is-active' : ''}" aria-selected="${catTab === 'expense'}" data-tab="expense">${esc(t('tx.expenses'))}</button>
             <button type="button" role="tab" class="tab ${catTab === 'income' ? 'is-active' : ''}" aria-selected="${catTab === 'income'}" data-tab="income">${esc(t('tx.incomes'))}</button>
           </div>
-          <ul class="cat-list" role="tabpanel">
+          <div role="tabpanel" aria-label="${esc(t(catTab === 'expense' ? 'tx.expenses' : 'tx.incomes'))}"><ul class="cat-list">
             ${cats.map((c) => `
               <li data-cat="${esc(c.id)}">
                 <span class="cat-badge" style="--chip-color:${esc(c.color)}" aria-hidden="true">${esc(c.icon)}</span>
@@ -223,7 +223,7 @@ export async function render(container) {
                 <button type="button" class="icon-btn" data-action="edit-cat" aria-label="${esc(t('common.edit'))} ${esc(categoryName(c))}">${icon('action-edit', { size: 's' })}</button>
                 ${PROTECTED_IDS.has(c.id) ? `<span class="icon-btn is-placeholder" title="${esc(t('err.categoryProtected'))}">${icon('status-secure', { size: 's', label: t('err.categoryProtected') })}</span>` : `<button type="button" class="icon-btn" data-action="delete-cat" aria-label="${esc(t('common.delete'))} ${esc(categoryName(c))}">${icon('action-delete', { size: 's' })}</button>`}
               </li>`).join('')}
-          </ul>
+          </ul></div>
         </article>
 
         <article class="card">

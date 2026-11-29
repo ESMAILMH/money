@@ -28,7 +28,7 @@ select.input {
   background-repeat: no-repeat;
   background-position: left 12px center;
 }
-.input::placeholder { color: color-mix(in srgb, var(--text-muted) 70%, transparent); }
+.input::placeholder { color: var(--text-muted); opacity: 1; }
 .input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 .input[aria-invalid="true"] { border-color: var(--expense); box-shadow: 0 0 0 3px var(--expense-soft); }
 input[type="date"].input { direction: rtl; text-align: start; }

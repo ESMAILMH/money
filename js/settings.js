@@ -7,7 +7,7 @@
 import * as db from './database.js';
 import { CURRENCIES, DEFAULT_CURRENCY, getCurrency, rescaleMinor, nowISO } from './utilities.js';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 const PREFS_KEY = 'wayn-msha:prefs';
 
 const DEFAULT_PREFS = { theme: 'system', digits: 'latn', lang: 'ar', hideAmounts: false };
