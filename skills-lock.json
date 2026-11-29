@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "icon-system": {
+      "source": "owl-listener/designer-skills",
+      "commit": "9a6930cf84a822eb458624bd11c61aac5bbdf224",
+      "sourceType": "github",
+      "skillPath": "design-systems/skills/icon-system/SKILL.md",
+      "computedHash": "75fc280629892379def5b03807f724f070e414ec93fef3f5078c534db0d5e616"
+    }
+  }
+}
